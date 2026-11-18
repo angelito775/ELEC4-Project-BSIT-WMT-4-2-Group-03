@@ -19,13 +19,28 @@ def create_app(tracker=None):
 
     @app.post("/transactions")
     def add_transaction():
-        # TODO (VALERIO, RAYMUND C.): Read form data, call the model, show feedback, and redirect.
-        raise NotImplementedError("Complete the POST /transactions route.")
+        try:
+            expense_tracker.add_transaction(
+                request.form.get("kind", ""),
+                request.form.get("description", ""),
+                request.form.get("amount", ""),
+                request.form.get("category", ""),
+            )
+        except ValueError as error:
+            flash(str(error), "error")
+        else:
+            flash("Transaction added successfully.", "success")
+
+        return redirect(url_for("index"))
 
     @app.post("/transactions/<int:transaction_id>/delete")
     def delete_transaction(transaction_id):
-        # TODO (VALERIO, RAYMUND C.): Remove by ID, show the result, and redirect.
-        raise NotImplementedError("Complete the transaction delete route.")
+        if expense_tracker.remove_transaction(transaction_id):
+            flash("Transaction removed successfully.", "success")
+        else:
+            flash("Transaction not found.", "error")
+
+        return redirect(url_for("index"))
 
     return app
 
