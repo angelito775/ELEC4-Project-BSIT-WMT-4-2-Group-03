@@ -1,6 +1,13 @@
+from decimal import Decimal
+
+
 class Transaction:
-    # TODO (BIANDILLA, ANGELITO P.): Define the transaction fields and initialize each transaction.
-    pass
+    def __init__(self, id, kind, description, amount, category):
+        self.id = id
+        self.kind = kind
+        self.description = description
+        self.amount = amount
+        self.category = category
 
 
 class ExpenseTracker:
