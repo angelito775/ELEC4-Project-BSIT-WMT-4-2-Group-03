@@ -1,4 +1,5 @@
 from decimal import Decimal
+from itertools import count
 
 
 class Transaction:
@@ -12,8 +13,8 @@ class Transaction:
 
 class ExpenseTracker:
     def __init__(self):
-        # TODO (BIANDILLA, ANGELITO P.): Initialize transaction storage and a unique ID sequence.
-        pass
+        self.transactions = []
+        self._ids = count(1)
 
     def add_transaction(self, kind, description, amount, category):
         # TODO (LAFORTEZA, JOHN PAUL A.): Validate input, create a Transaction, store it, and return it.
