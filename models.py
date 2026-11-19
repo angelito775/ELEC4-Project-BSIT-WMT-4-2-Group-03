@@ -19,7 +19,7 @@ class ExpenseTracker:
     def add_transaction(self, kind, description, amount, category):
         cleaned_kind = "" if kind is None else str(kind).strip().lower()
         if cleaned_kind not in {"income", "expense"}:
-            raise ValueError("Transaction type must be 'income' or 'expense'.")
+            raise ValueError("Transaction type must be income or expense.")
 
         cleaned_description = "" if description is None else str(description).strip()
         if not cleaned_description:
@@ -43,6 +43,11 @@ class ExpenseTracker:
 
         if parsed_amount <= 0:
             raise ValueError("Amount must be greater than zero.")
+
+        amount_tuple = parsed_amount.as_tuple()
+        extra_decimal_places = -2 - amount_tuple.exponent
+        if extra_decimal_places > 0 and any(amount_tuple.digits[-extra_decimal_places:]):
+            raise ValueError("Amount must not include fractions of a cent.")
 
         transaction = Transaction(
             id=next(self._ids),
