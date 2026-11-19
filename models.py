@@ -60,9 +60,29 @@ class ExpenseTracker:
         return transaction
 
     def remove_transaction(self, transaction_id):
-        # TODO (MANILING, MARY GRACE): Remove the matching transaction and report whether it was found.
-        raise NotImplementedError("Complete ExpenseTracker.remove_transaction().")
+        for index, txn in enumerate(self.transactions):
+            if txn.get("id") == transaction_id:
+                self.transactions.pop(index)
+                return True
+        return False
 
     def get_totals(self):
-        # TODO (MANILING, MARY GRACE): Calculate income, expenses, and balance using Decimal.
-        raise NotImplementedError("Complete ExpenseTracker.get_totals().")
+    
+        income = Decimal("0.00")
+        expenses = Decimal("0.00")
+
+        for txn in self.transactions:
+            amount = Decimal(str(txn.get("amount", "0")))
+            txn_type = str(txn.get("type", "")).lower()
+
+            if txn_type == "income":
+                income += amount
+            elif txn_type == "expense":
+                expenses += amount
+
+        balance = income - expenses
+        return {
+            "income": income,
+            "expenses": expenses,
+            "balance": balance,
+        }
