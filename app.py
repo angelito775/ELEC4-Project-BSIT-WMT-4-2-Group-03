@@ -7,15 +7,18 @@ from models import ExpenseTracker
 
 
 def create_app(tracker=None):
-    # TODO (PARAL, MARC HENRY): Review the app factory setup and tracker dependency wiring.
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
     expense_tracker = tracker if tracker is not None else ExpenseTracker()
 
     @app.get("/")
     def index():
-        # TODO (PARAL, MARC HENRY): Render the dashboard with the tracker's transactions and totals.
-        raise NotImplementedError("Complete the GET / dashboard route.")
+        totals = expense_tracker.get_totals()
+        return render_template(
+            "index.html",
+            transactions=expense_tracker.transactions,
+            totals=totals,
+        )
 
     @app.post("/transactions")
     def add_transaction():
