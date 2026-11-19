@@ -1,4 +1,4 @@
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from itertools import count
 
 
@@ -17,8 +17,42 @@ class ExpenseTracker:
         self._ids = count(1)
 
     def add_transaction(self, kind, description, amount, category):
-        # TODO (LAFORTEZA, JOHN PAUL A.): Validate input, create a Transaction, store it, and return it.
-        raise NotImplementedError("Complete ExpenseTracker.add_transaction().")
+        cleaned_kind = "" if kind is None else str(kind).strip().lower()
+        if cleaned_kind not in {"income", "expense"}:
+            raise ValueError("Transaction type must be 'income' or 'expense'.")
+
+        cleaned_description = "" if description is None else str(description).strip()
+        if not cleaned_description:
+            raise ValueError("Description is required.")
+
+        cleaned_category = "" if category is None else str(category).strip()
+        if not cleaned_category:
+            raise ValueError("Category is required.")
+
+        raw_amount = "" if amount is None else str(amount).strip()
+        if not raw_amount:
+            raise ValueError("Amount is required.")
+
+        try:
+            parsed_amount = Decimal(raw_amount)
+        except InvalidOperation as exc:
+            raise ValueError("Amount must be a valid number.") from exc
+
+        if not parsed_amount.is_finite():
+            raise ValueError("Amount must be a valid number.")
+
+        if parsed_amount <= 0:
+            raise ValueError("Amount must be greater than zero.")
+
+        transaction = Transaction(
+            id=next(self._ids),
+            kind=cleaned_kind,
+            description=cleaned_description,
+            amount=parsed_amount,
+            category=cleaned_category,
+        )
+        self.transactions.append(transaction)
+        return transaction
 
     def remove_transaction(self, transaction_id):
         # TODO (MANILING, MARY GRACE): Remove the matching transaction and report whether it was found.
