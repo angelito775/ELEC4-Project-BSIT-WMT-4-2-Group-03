@@ -2,7 +2,7 @@
 
 ## Overview
 
-Fundora is a Flask project scaffold for recording personal income and expenses. The implementation in `app.py` and `models.py` has been replaced with assigned TODOs for the group to complete.
+Fundora is a Flask app for recording personal income and expenses. It uses Bootstrap 5.3.3 for form controls, buttons, and alerts, with custom CSS for the dashboard's visual style. Bootstrap is loaded from a CDN, so an internet connection is needed to load its styles.
 
 ## Group / members
 
@@ -17,7 +17,7 @@ Fundora is a Flask project scaffold for recording personal income and expenses. 
 
 
 
-## Planned features
+## Features
 
 - Add income or expenses with a description, amount, and category.
 - View all transactions and calculate total income, total expenses, and remaining balance.
@@ -25,7 +25,7 @@ Fundora is a Flask project scaffold for recording personal income and expenses. 
 - Validate transaction type, required fields, and positive amounts with at most two decimal places.
 - Display readable success and validation messages.
 
-## Planned class and application flow
+## Class and application flow
 
 Once implemented, `ExpenseTracker` will store transaction objects, validate new entries, remove transactions by unique ID, and calculate totals using Python's `Decimal` type for currency. Flask will handle the GET request for the dashboard and POST requests for adding/removing records. The Jinja2 templates will render the totals and transaction list.
 
@@ -57,11 +57,9 @@ python app.py
 
 Open <http://127.0.0.1:5000> in your browser. If the `py` launcher is unavailable, use `python -m venv .venv` instead.
 
-The server scaffold may start, but the transaction routes and model methods are intentionally unfinished. Complete the TODOs in `app.py` and `models.py` before using the app.
+The development server runs locally at <http://127.0.0.1:5000>.
 
 ## How to use
-
-After completing the TODOs:
 
 1. Select whether the entry is income or an expense.
 2. Enter a description, a positive amount in pesos, and a category.
@@ -72,7 +70,7 @@ The remaining balance is total income minus total expenses. The app uses Flask r
 
 ## Test evidence
 
-Automated tests use Python's built-in `unittest` framework and Flask's test client. The cases below are acceptance checks for the assigned work. They are expected to fail until the TODOs in `app.py` and `models.py` are implemented. Run them from the project directory:
+Automated tests use Python's built-in `unittest` framework and Flask's test client. Run them from the project directory:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
