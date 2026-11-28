@@ -42,7 +42,7 @@ class ExpenseTracker:
             raise ValueError("Amount must be a valid number.")
 
         if parsed_amount <= 0:
-            raise ValueError("Amount must be greater than zero.")
+            raise ValueError("Amount must be positive.")
 
         amount_tuple = parsed_amount.as_tuple()
         extra_decimal_places = -2 - amount_tuple.exponent
@@ -61,7 +61,7 @@ class ExpenseTracker:
 
     def remove_transaction(self, transaction_id):
         for index, txn in enumerate(self.transactions):
-            if txn.get("id") == transaction_id:
+            if txn.id == transaction_id:
                 self.transactions.pop(index)
                 return True
         return False
@@ -72,8 +72,8 @@ class ExpenseTracker:
         expenses = Decimal("0.00")
 
         for txn in self.transactions:
-            amount = Decimal(str(txn.get("amount", "0")))
-            txn_type = str(txn.get("type", "")).lower()
+            amount = txn.amount
+            txn_type = txn.kind
 
             if txn_type == "income":
                 income += amount
