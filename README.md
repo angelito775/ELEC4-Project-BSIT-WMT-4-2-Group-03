@@ -27,7 +27,9 @@ Fundora is a Flask app for recording personal income and expenses. It uses Boots
 
 ## Class and application flow
 
-Once implemented, `ExpenseTracker` will store transaction objects, validate new entries, remove transactions by unique ID, and calculate totals using Python's `Decimal` type for currency. Flask will handle the GET request for the dashboard and POST requests for adding/removing records. The Jinja2 templates will render the totals and transaction list.
+The `Transaction` class represents one entry with an ID, type, description, amount, and category. The `ExpenseTracker` class stores a list of transactions and provides `add_transaction()`, `remove_transaction()`, and `get_totals()` methods. It validates entries and uses Python's `Decimal` type for accurate currency calculations.
+
+Flask handles the dashboard with `GET /` and transaction operations with `POST /transactions` and `POST /transactions/<transaction_id>/delete`. Jinja2 renders the totals and recent transaction table.
 
 ## Project structure
 
@@ -97,9 +99,24 @@ Transactions are stored in memory only. They are cleared when the application re
 
 Listed alphabetically by surname:
 
-- BIANDILLA, ANGELITO P.
-- LAFORTEZA, JOHN PAUL A.
-- MANILING, MARY GRACE
-- PARAL, MARC HENRY
-- VALERIO, RAYMUND C.
+| Member | Assigned contribution |
+|---|---|
+| BIANDILLA, ANGELITO P. | Project integration and repository setup; initial `Transaction` and `ExpenseTracker` model; Bootstrap interface implementation; README and documentation; bug fixes. |
+| LAFORTEZA, JOHN PAUL A. | Implemented `ExpenseTracker.add_transaction()` and input validation for transaction type, description, category, amount, and blank values. |
+| MANILING, MARY GRACE | Implemented `remove_transaction()` and `get_totals()` for record removal and income, expense, and balance calculations. |
+| PARAL, MARC HENRY | Implemented the dashboard route and user-interface data flow for displaying transaction records and totals. |
+| VALERIO, RAYMUND C. | Implemented Flask transaction routes and amount validation, including currency precision and invalid numeric values. |
+
+## Demonstration video assignments
+
+| Member | Full role and what to present |
+|---|---|
+| JOHN PAUL A. LAFORTEZA | Introduce the group and project: “Our project is Fundora, a personal expense tracker.” Explain the goal: record income and expenses, see totals and balance, and remove entries. Briefly mention the app uses Python, Flask, HTML, and Jinja2. |
+| ANGELITO P. BIANDILLA | Explain the model in `models.py`. Show `Transaction` and its fields: ID, type, description, amount, and category. Explain `ExpenseTracker` and that `add_transaction()` validates entries, `get_totals()` calculates income, expenses, and balance, and `remove_transaction()` deletes a record by ID. |
+| MARY GRACE MANILING | Walk through `app.py`. Explain the dashboard `GET /` route, the `POST /transactions` route that reads form fields and calls the Python model, and the delete route that removes the transaction ID. Mention validation errors are shown to the user and unsuccessful submissions are not saved. |
+| MARC HENRY PARAL | Show the form and dashboard in `index.html`. Explain how Jinja2 displays the formatted balance with `%.2f`, renders a `for` loop of transactions, and displays the empty-state message when no records exist. |
+| RAYMUND C. VALERIO | Start at the empty dashboard. Add ₱1,000.00 income with a description and category, then add ₱250.00 expense. Show that the balance becomes ₱750.00. Remove a transaction and show it disappear. Then test evidence for invalid amounts and missing descriptions. |
+| JOHN PAUL A. LAFORTEZA | Summarize the test results and explain that transactions remain in memory only and reset when the app restarts. Thank the audience and close the presentation. |
+
+For the invalid-input part, the browser may block a negative amount before Flask receives it. If that happens, show the automated test evidence (`tests/test_app.py`) instead and run the test with `python -m unittest discover -s tests -v`.
 
